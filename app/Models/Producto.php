@@ -17,4 +17,11 @@ class Producto extends Model
         # Esto significa que cada producto pertenece a una categoría específica.
         return $this->belongsTo(Categoria::class);
     }
+
+    public function scopeDestacados($query)
+    {
+        # La función scopeDestacados() es un "scope" de Eloquent que permite filtrar los productos que están marcados como destacados.
+        # Esto facilita la obtención de productos destacados en consultas posteriores.
+        return $query->where('destacado', true)->where('disponible', true);
+    }
 }

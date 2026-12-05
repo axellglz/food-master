@@ -19,6 +19,9 @@
         </nav>
     </header>
 
+    {{-- Sección opcional de ancho completo (por ejemplo, el hero de la página de inicio) --}}
+    @yield('hero')
+
     <main>
         @yield('content')
     </main>
