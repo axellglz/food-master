@@ -9,7 +9,7 @@ class Producto extends Model
     # En $Fillable se definen los campos que se pueden asignar masivamente (mass assignment) 
     # al crear o actualizar un registro de la tabla productos. 
     # Esto ayuda a proteger contra la asignación masiva no deseada de campos que no deberían ser modificados directamente por el usuario.
-    protected $fillable = ['categoria_id', 'nombre', 'descripcion', 'precio', 'imagen', 'disponible'];
+    protected $fillable = ['categoria_id', 'nombre', 'descripcion', 'precio', 'imagen', 'disponible', 'destacado'];
 
     public function categoria()
     {

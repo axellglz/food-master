@@ -55,7 +55,7 @@ class MenuSeeder extends Seeder
 
 # ---------- Productos de la categoría Postres --------------------------------------------- #
         $postres->productos()->createMany([
-            ['nombre' => 'Pastel de chocolate', 'descripcion' => 'Delicioso pastel de chocolate con glaseado', 'precio' => 45],
+            ['nombre' => 'Pastel de chocolate', 'descripcion' => 'Delicioso pastel de chocolate con glaseado', 'precio' => 45, 'destacado' => true], # Se añade destacado para este producto
             ['nombre' => 'Helado', 'descripcion' => 'Helado de vainilla con frutas', 'precio' => 35],
         ]);
 # -----------------------------------------------------------------------------------------------------------------------------------#
@@ -69,8 +69,8 @@ class MenuSeeder extends Seeder
 
 # ----------- Productos de la categoría Desayunos --------------------------------------------- #
         $Desayunos->productos()->createMany([
-            ['nombre' => 'Ensalada de frutas', 'descripcion' => 'Mezcla de frutas frescas con yogur', 'precio' => 40],
-            ['nombre' => 'Tostadas con aguacate', 'descripcion' => 'Tostadas de pan integral con aguacate y tomate', 'precio' => 50],
+            ['nombre' => 'Ensalada de frutas', 'descripcion' => 'Mezcla de frutas frescas con yogur', 'precio' => 40, 'destacado' => true], # Se añade destacado para este producto
+            ['nombre' => 'Tostadas con aguacate', 'descripcion' => 'Tostadas de pan integral con aguacate y tomate', 'precio' => 50, 'destacado' => true],
         ]);
 # -----------------------------------------------------------------------------------------------------------------------------------#
     }
