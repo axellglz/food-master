@@ -16,7 +16,10 @@
                     {{-- El forelse recorre la lista de productos asociados a la categoría --}}
                     @forelse($categoria->productos as $producto)
                         {{-- Se muestra el nombre y precio del producto --}}
-                        <li>{{ $producto->nombre }} - ${{ $producto->precio }}</li>
+                        <li class="producto">
+                            <span>{{ $producto->nombre }}</span>
+                            <span class="precio">${{ number_format($producto->precio, 2) }}</span>
+                        </li>
                     
                     {{-- El empty se ejecuta si no hay productos asociados a la categoría --}}
                     @empty

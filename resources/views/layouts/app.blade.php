@@ -4,15 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Food Master') | Food Master</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js',])
 </head>
 <body>
     <header>
         <nav>
             {{-- Tu turno: enlaces a Inicio y Menú usando route() --}}
             <ul>
+                
                 {{-- Se crean enlaces a las rutas 'home' y 'menu' utilizando la función route() de Laravel --}}
-                <li><a href="{{ route('home') }}">Inicio</a></li>
-                <li><a href="{{ route('menu') }}">Menú</a></li>
+                <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'activo' : '' }}">Inicio</a></li>
+                <li><a href="{{ route('menu') }}" class="{{ request()->routeIs('menu') ? 'activo' : '' }}">Menú</a></li>
             </ul>
         </nav>
     </header>
