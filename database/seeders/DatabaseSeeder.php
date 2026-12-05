@@ -15,11 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        # Se llama al seeder MenuSeeder para poblar la base de datos con categorías y productos.
+        $this->call(MenuSeeder::class);
     }
 }
