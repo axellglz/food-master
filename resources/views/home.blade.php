@@ -6,8 +6,8 @@
 {{-- El hero va en su propia sección para que ocupe todo el ancho, fuera del <main> --}}
 @section('hero')
     <section class="hero">
-        <h1>Café Food Master</h1>
-        <p>El mejor café de la ciudad</p>
+        <h1>Restaurante Food Master</h1>
+        <p>El mejor restaurante de la ciudad</p>
         {{-- Botón que lleva a la ruta 'menu' --}}
         <a href="{{ route('menu') }}" class="boton">Ver menú</a>
     </section>

@@ -15,6 +15,7 @@
                 {{-- Se crean enlaces a las rutas 'home' y 'menu' utilizando la función route() de Laravel --}}
                 <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'activo' : '' }}">Inicio</a></li>
                 <li><a href="{{ route('menu') }}" class="{{ request()->routeIs('menu') ? 'activo' : '' }}">Menú</a></li>
+                <li><a href="{{ route('contacto') }}" class="{{ request()->routeIs('contacto') ? 'activo' : '' }}">Contacto</a></li>
             </ul>
         </nav>
     </header>
