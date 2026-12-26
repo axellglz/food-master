@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ContactoController;
+use App\Http\Controllers\Admin\LoginController;
+use App\Http\Controllers\Admin\DashboardController;
 
 # Ruta de inicio: el HomeController obtiene los productos destacados y muestra la vista 'home'.
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -13,3 +15,18 @@ Route::get('/menu', [MenuController::class, 'index'])->name('menu');
 # Se añade la ruta para el contacto
 Route::get('/contacto', [ContactoController::class, 'create'])->name('contacto');
 Route::post('/contacto', [ContactoController::class, 'store'])->name('contacto.store');
+
+# Rutas de administración
+Route::prefix('admin')->name('admin.')->group(function () {
+    # Ruta de inicio de sesión del administrador
+    # Los nombres de método coinciden con los de LoginController (create, store, destroy)
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->name('login.submit');
+    Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+
+    # Rutas protegidas: solo usuarios con sesión iniciada (guard 'web' por defecto)
+    Route::middleware(['auth'])->group(function () {
+        Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        # Aquí puedes agregar más rutas para el panel de administración
+    });
+});
