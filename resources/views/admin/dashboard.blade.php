@@ -9,6 +9,13 @@
         <h1>Hola, {{ auth()->user()->name }}</h1>
         <p>Bienvenido al panel de administración de Food Master.</p>
 
+        {{-- $sinLeer viene del DashboardController --}}
+        <div class="tarjeta resumen">
+            <span class="resumen-numero">{{ $sinLeer }}</span>
+            <span>{{ $sinLeer === 1 ? 'mensaje sin leer' : 'mensajes sin leer' }}</span>
+            <a href="{{ route('admin.mensajes.index') }}">Ver mensajes &rarr;</a>
+        </div>
+
         {{-- El logout es un formulario POST con @csrf (no un enlace),
              así nadie puede cerrarte la sesión con solo hacerte abrir un link --}}
         <form action="{{ route('admin.logout') }}" method="POST">

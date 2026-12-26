@@ -7,6 +7,7 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MensajeController;
 
 # Ruta de inicio: el HomeController obtiene los productos destacados y muestra la vista 'home'.
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -27,6 +28,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     # Rutas protegidas: solo usuarios con sesión iniciada (guard 'web' por defecto)
     Route::middleware(['auth'])->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-        # Aquí puedes agregar más rutas para el panel de administración
+
+        # Mensajes de contacto: dentro del grupo 'auth' para que solo el admin pueda verlos o borrarlos
+        Route::get('/mensajes', [MensajeController::class, 'index'])->name('mensajes.index');
+        Route::get('/mensajes/{mensaje}', [MensajeController::class, 'show'])->name('mensajes.show');
+        Route::delete('/mensajes/{mensaje}', [MensajeController::class, 'destroy'])->name('mensajes.destroy');
     });
 });
