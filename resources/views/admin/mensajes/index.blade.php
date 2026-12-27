@@ -1,16 +1,11 @@
 {{-- Listado de mensajes de contacto --}}
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Mensajes')
 
 @section('content')
     <section class="seccion">
-        <p><a href="{{ route('admin.dashboard') }}">&larr; Volver al panel</a></p>
         <h1>Mensajes</h1>
-
-        @if (session('exito'))
-            <div class="alerta-exito">{{ session('exito') }}</div>
-        @endif
 
         @if ($mensajes->isEmpty())
             <p>Todavía no hay mensajes.</p>

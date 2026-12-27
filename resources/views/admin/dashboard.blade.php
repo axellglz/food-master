@@ -1,28 +1,33 @@
 {{-- Panel principal del administrador (solo accesible con sesión iniciada) --}}
-@extends('layouts.app')
+@extends('layouts.admin')
 
-@section('title', 'Panel')
+@section('title', 'Inicio')
 
 @section('content')
-    <section class="seccion">
-        {{-- auth()->user() devuelve el usuario que inició sesión --}}
-        <h1>Hola, {{ auth()->user()->name }}</h1>
-        <p>Bienvenido al panel de administración de Food Master.</p>
+    {{-- auth()->user() devuelve el usuario que inició sesión --}}
+    <h1>Hola, {{ auth()->user()->name }}</h1>
+    <p>Bienvenido al panel de administración de Food Master.</p>
 
-        {{-- $sinLeer viene del DashboardController --}}
-        <div class="tarjeta resumen">
+    {{-- Resumen de cada sección; los números vienen del DashboardController --}}
+    <div class="resumenes">
+        <a href="{{ route('admin.mensajes.index') }}" @class(['resumen', 'resumen-alerta' => $sinLeer > 0])>
             <span class="resumen-numero">{{ $sinLeer }}</span>
             <span>{{ $sinLeer === 1 ? 'mensaje sin leer' : 'mensajes sin leer' }}</span>
-            <a href="{{ route('admin.mensajes.index') }}">Ver mensajes &rarr;</a>
-        </div>
+        </a>
 
-        <p><a href="{{ route('admin.productos.index') }}" class="boton boton-solido">Administrar productos</a></p>
+        <a href="{{ route('admin.productos.index') }}" class="resumen">
+            <span class="resumen-numero">{{ $productos }}</span>
+            <span>productos ({{ $disponibles }} disponibles)</span>
+        </a>
 
-        {{-- El logout es un formulario POST con @csrf (no un enlace),
-             así nadie puede cerrarte la sesión con solo hacerte abrir un link --}}
-        <form action="{{ route('admin.logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="boton boton-solido">Cerrar sesión</button>
-        </form>
-    </section>
+        <a href="{{ route('admin.categorias.index') }}" class="resumen">
+            <span class="resumen-numero">{{ $categorias }}</span>
+            <span>categorías</span>
+        </a>
+    </div>
+
+    <div class="acciones">
+        <a href="{{ route('admin.productos.create') }}" class="boton boton-solido">+ Nuevo producto</a>
+        <a href="{{ route('admin.categorias.create') }}" class="boton boton-solido">+ Nueva categoría</a>
+    </div>
 @endsection

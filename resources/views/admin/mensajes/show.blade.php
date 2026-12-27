@@ -1,5 +1,5 @@
 {{-- Detalle de un mensaje de contacto --}}
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Mensaje de ' . $mensaje->nombre)
 

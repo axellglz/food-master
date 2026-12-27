@@ -23,6 +23,13 @@
             {{-- El foreach recorre los productos destacados que envía el HomeController --}}
             @foreach($productosDestacados as $producto)
                 <article class="tarjeta">
+                    {{-- Foto del producto; si no tiene, un recuadro café con la inicial --}}
+                    @if ($producto->imagen_url)
+                        <img src="{{ $producto->imagen_url }}" alt="{{ $producto->nombre }}" class="tarjeta-imagen" loading="lazy">
+                    @else
+                        <div class="tarjeta-imagen tarjeta-imagen-vacia" aria-hidden="true">{{ mb_substr($producto->nombre, 0, 1) }}</div>
+                    @endif
+
                     {{-- Se accede a la categoría del producto mediante la relación belongsTo --}}
                     <span class="tarjeta-categoria">{{ $producto->categoria->nombre }}</span>
                     <h3>{{ $producto->nombre }}</h3>

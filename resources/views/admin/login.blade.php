@@ -1,10 +1,10 @@
 {{-- Formulario de inicio de sesión del administrador --}}
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Iniciar sesión')
 
 @section('content')
-    <section class="seccion">
+    <section class="login-caja">
         <h1>Panel de administración</h1>
         <p>Inicia sesión para continuar.</p>
 

@@ -1,5 +1,5 @@
 {{-- Formulario para editar un producto; lo valida UpdateProductoRequest --}}
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Editar ' . $producto->nombre)
 

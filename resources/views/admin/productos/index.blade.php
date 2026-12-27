@@ -1,21 +1,14 @@
 {{-- Listado de productos del panel --}}
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Productos')
 
 @section('content')
     <section class="seccion">
-        <p><a href="{{ route('admin.dashboard') }}">&larr; Volver al panel</a></p>
-
         <div class="encabezado">
             <h1>Productos</h1>
             <a href="{{ route('admin.productos.create') }}" class="boton boton-solido">+ Nuevo producto</a>
         </div>
-
-        {{-- Aviso que manda store() con ->with('exito', ...) --}}
-        @if (session('exito'))
-            <div class="alerta-exito">{{ session('exito') }}</div>
-        @endif
 
         @if ($productos->isEmpty())
             <p>Todavía no hay productos.</p>
@@ -37,8 +30,8 @@
                             <tr>
                                 <td>
                                     {{-- La imagen vive en storage/app/public y se ve gracias al enlace public/storage --}}
-                                    @if ($producto->imagen)
-                                        <img src="{{ asset('storage/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="miniatura">
+                                    @if ($producto->imagen_url)
+                                        <img src="{{ $producto->imagen_url }}" alt="{{ $producto->nombre }}" class="miniatura">
                                     @else
                                         <span class="miniatura miniatura-vacia">Sin foto</span>
                                     @endif

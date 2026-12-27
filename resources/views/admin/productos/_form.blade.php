@@ -49,7 +49,7 @@
 
     {{-- Al editar, se muestra la imagen actual --}}
     @if ($producto?->imagen)
-        <img src="{{ asset('storage/' . $producto->imagen) }}" alt="{{ $producto->nombre }}" class="vista-previa">
+        <img src="{{ $producto->imagen_url }}" alt="{{ $producto->nombre }}" class="vista-previa">
     @endif
 
     {{-- Por seguridad, el navegador no deja rellenar un input file con old(): si hay error, hay que elegir la imagen otra vez --}}
@@ -80,3 +80,4 @@
            @checked($errors->any() ? old('destacado') : ($producto?->destacado ?? false))>
     Destacado (aparece en la página de inicio)
 </label>
+<span class="ayuda">Inicio muestra solo los 3 primeros destacados disponibles (los de menor ID). Si quieres que aparezca uno en particular, desmarca otros.</span>

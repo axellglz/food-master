@@ -17,7 +17,15 @@
                     @forelse($categoria->productos as $producto)
                         {{-- Se muestra el nombre y precio del producto --}}
                         <li class="producto">
-                            <span>{{ $producto->nombre }}</span>
+                            <span class="producto-info">
+                                {{-- Miniatura del producto (solo si tiene foto) --}}
+                                @if ($producto->imagen_url)
+                                    <img src="{{ $producto->imagen_url }}" alt="{{ $producto->nombre }}" class="producto-miniatura" loading="lazy">
+                                @else
+                                    <span class="producto-miniatura producto-miniatura-vacia" aria-hidden="true"></span>
+                                @endif
+                                <span>{{ $producto->nombre }}</span>
+                            </span>
                             <span class="precio">${{ number_format($producto->precio, 2) }}</span>
                         </li>
                     

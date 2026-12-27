@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MensajeController;
 use App\Http\Controllers\Admin\ProductoController;
+use App\Http\Controllers\Admin\CategoriaController;
 
 # Ruta de inicio: el HomeController obtiene los productos destacados y muestra la vista 'home'.
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -37,5 +38,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         # CRUD de productos (index, create, store, edit, update, destroy), también protegido por 'auth'
         Route::resource('productos', ProductoController::class)->except(['show']);
+
+        # CRUD de categorías; el slug se genera solo en el modelo Categoria
+        # parameters() hace que el parámetro se llame {categoria} (Laravel lo dejaría como {categorium})
+        Route::resource('categorias', CategoriaController::class)
+            ->except(['show'])
+            ->parameters(['categorias' => 'categoria']);
     });
 });

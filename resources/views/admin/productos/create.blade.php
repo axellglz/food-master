@@ -1,5 +1,5 @@
 {{-- Formulario para crear un producto; lo valida StoreProductoRequest --}}
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Nuevo producto')
 

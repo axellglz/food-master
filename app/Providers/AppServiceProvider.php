@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\Mensaje;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -24,5 +26,11 @@ class AppServiceProvider extends ServiceProvider
         # 'pagination::default' genera HTML simple que estilizamos en app.css
         Paginator::defaultView('pagination::default');
         Paginator::defaultSimpleView('pagination::simple-default');
+
+        # View Composer: cada vez que se dibuja el layout del admin, se le pasa el número de mensajes sin leer
+        # para la insignia del menú (así no hay que mandarlo desde cada controlador)
+        View::composer('layouts.admin', function ($view) {
+            $view->with('mensajesSinLeer', auth()->check() ? Mensaje::where('leido', false)->count() : 0);
+        });
     }
 }

@@ -122,6 +122,30 @@ main {
     gap: 0.5rem;
 }
 
+/* Foto de la tarjeta: ocupa todo el ancho, cancelando el padding de la tarjeta */
+.tarjeta {
+    overflow: hidden;
+}
+
+.tarjeta-imagen {
+    display: block;
+    width: calc(100% + 2.5rem);
+    margin: -1.25rem -1.25rem 0.5rem;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.tarjeta-imagen-vacia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--cafe);
+    color: var(--crema);
+    font-size: 3rem;
+    font-weight: 700;
+    opacity: 0.85;
+}
+
 .tarjeta h3,
 .tarjeta p {
     margin: 0;
@@ -180,6 +204,7 @@ main ul {
 .producto {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     padding: 0.5rem 0;
     border-bottom: 1px solid var(--cafe-oscuro);
 }
@@ -244,11 +269,6 @@ main ul {
 }
 
 /* ===== Panel de administración ===== */
-.resumen {
-    max-width: 260px;
-    margin-bottom: 1.5rem;
-}
-
 .resumen-numero {
     font-size: 2.5rem;
     font-weight: 700;
@@ -450,4 +470,185 @@ main ul {
     height: 140px;
     object-fit: cover;
     border-radius: 8px;
+}
+
+/* Miniatura en el menú público */
+.producto-info {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.producto-miniatura {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.producto-miniatura-vacia {
+    display: block;
+    background: var(--cafe);
+    opacity: 0.15;
+}
+
+/* =====================================================
+   Layout del panel de administración (layouts/admin)
+   ===================================================== */
+.admin-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding: 0 1.5rem;
+    background: var(--cafe-oscuro);
+    color: var(--crema);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.admin-marca {
+    padding: 1rem 0;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--crema);
+    text-decoration: none;
+}
+
+.admin-marca span {
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+.admin-nav {
+    display: flex;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.admin-nav a {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1rem 0.9rem;
+    color: var(--crema);
+    text-decoration: none;
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+}
+
+.admin-nav a:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.admin-nav a.activo {
+    border-bottom-color: var(--crema);
+}
+
+/* Número de mensajes sin leer junto a "Mensajes" */
+.insignia {
+    min-width: 1.4rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 999px;
+    background: #e0533d;
+    color: #fff;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+.admin-usuario {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.admin-usuario a {
+    color: var(--crema);
+    opacity: 0.85;
+}
+
+.admin-nombre {
+    opacity: 0.7;
+}
+
+.admin-usuario form {
+    margin: 0;
+}
+
+.boton-claro,
+.boton-claro:hover {
+    background: var(--crema);
+    color: var(--cafe-oscuro);
+}
+
+.admin-main {
+    max-width: 1100px;
+}
+
+.alerta-error {
+    background: #fdecea;
+    color: #8a1a12;
+    border: 1px solid #f5c2bc;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Tarjetas de resumen del panel */
+.resumenes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.resumen {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    color: var(--texto);
+    text-decoration: none;
+    border-left: 4px solid var(--cafe);
+    transition: transform 0.15s;
+}
+
+.resumen:hover {
+    transform: translateY(-2px);
+}
+
+.resumen-alerta {
+    border-left-color: #e0533d;
+}
+
+.resumen-alerta .resumen-numero {
+    color: #e0533d;
+}
+
+/* Login del admin: caja centrada */
+.login-caja {
+    max-width: 420px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.login-caja .formulario {
+    max-width: none;
+}
+
+.ayuda {
+    font-size: 0.85rem;
+    color: #777;
+}
+
+.boton-peligro:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }

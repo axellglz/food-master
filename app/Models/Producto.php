@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
 
 class Producto extends Model
@@ -10,6 +11,13 @@ class Producto extends Model
     # al crear o actualizar un registro de la tabla productos. 
     # Esto ayuda a proteger contra la asignación masiva no deseada de campos que no deberían ser modificados directamente por el usuario.
     protected $fillable = ['categoria_id', 'nombre', 'descripcion', 'precio', 'imagen', 'disponible', 'destacado'];
+
+    # Accesor: $producto->imagen_url devuelve la URL pública de la foto, o null si no tiene.
+    # Así las vistas no repiten asset('storage/' . ...) en todos lados.
+    protected function imagenUrl(): Attribute
+    {
+        return Attribute::get(fn () => $this->imagen ? asset('storage/' . $this->imagen) : null);
+    }
 
     public function categoria()
     {
