@@ -16,6 +16,8 @@
             <a href="{{ route('admin.mensajes.index') }}">Ver mensajes &rarr;</a>
         </div>
 
+        <p><a href="{{ route('admin.productos.index') }}" class="boton boton-solido">Administrar productos</a></p>
+
         {{-- El logout es un formulario POST con @csrf (no un enlace),
              así nadie puede cerrarte la sesión con solo hacerte abrir un link --}}
         <form action="{{ route('admin.logout') }}" method="POST">

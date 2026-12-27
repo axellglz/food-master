@@ -8,6 +8,7 @@ use App\Http\Controllers\ContactoController;
 use App\Http\Controllers\Admin\LoginController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MensajeController;
+use App\Http\Controllers\Admin\ProductoController;
 
 # Ruta de inicio: el HomeController obtiene los productos destacados y muestra la vista 'home'.
 Route::get('/', [HomeController::class, 'index'])->name('home');
@@ -33,5 +34,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/mensajes', [MensajeController::class, 'index'])->name('mensajes.index');
         Route::get('/mensajes/{mensaje}', [MensajeController::class, 'show'])->name('mensajes.show');
         Route::delete('/mensajes/{mensaje}', [MensajeController::class, 'destroy'])->name('mensajes.destroy');
+
+        # CRUD de productos (index, create, store, edit, update, destroy), también protegido por 'auth'
+        Route::resource('productos', ProductoController::class)->except(['show']);
     });
 });

@@ -358,3 +358,96 @@ main ul {
     background: #8a1a12;
     color: #fff;
 }
+
+/* ===== Productos (panel) ===== */
+.encabezado {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.encabezado .boton {
+    margin-top: 0;
+}
+
+.miniatura {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+}
+
+.miniatura-vacia {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--crema);
+    color: #888;
+    font-size: 0.7rem;
+    text-align: center;
+}
+
+.etiqueta {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin: 0.1rem 0;
+}
+
+.etiqueta-ok         { background: #e6f4ea; color: #1e6b34; }
+.etiqueta-off        { background: #eee;    color: #666; }
+.etiqueta-destacado  { background: #fdf0d5; color: #8a5a00; }
+
+/* Selects con el mismo estilo que los inputs del formulario */
+.campo select {
+    font: inherit;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #cbb9a8;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.casilla {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+}
+
+/* Acciones de cada fila (Editar / Eliminar) */
+.acciones-tabla {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.acciones-tabla form {
+    margin: 0;
+}
+
+.boton-chico {
+    margin-top: 0;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.85rem;
+    background: var(--cafe);
+    color: var(--crema);
+    border: none;
+    cursor: pointer;
+}
+
+.tabla a.boton-chico {
+    color: var(--crema);
+}
+
+/* Imagen actual en el formulario de edición */
+.vista-previa {
+    width: 140px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
