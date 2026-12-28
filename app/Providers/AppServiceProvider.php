@@ -2,7 +2,10 @@
 
 namespace App\Providers;
 
+use App\Enums\EstadoReserva;
 use App\Models\Mensaje;
+use App\Models\Reserva;
+use App\Services\AgendaReservas;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -30,7 +33,15 @@ class AppServiceProvider extends ServiceProvider
         # View Composer: cada vez que se dibuja el layout del admin, se le pasa el número de mensajes sin leer
         # para la insignia del menú (así no hay que mandarlo desde cada controlador)
         View::composer('layouts.admin', function ($view) {
-            $view->with('mensajesSinLeer', auth()->check() ? Mensaje::where('leido', false)->count() : 0);
+            $conSesion = auth()->check();
+
+            $view->with([
+                'mensajesSinLeer'    => $conSesion ? Mensaje::where('leido', false)->count() : 0,
+                # Reservas por confirmar de hoy en adelante
+                'reservasPendientes' => $conSesion
+                    ? Reserva::where('estado', EstadoReserva::Pendiente)->whereDate('fecha', '>=', app(AgendaReservas::class)->hoy())->count()
+                    : 0,
+            ]);
         });
     }
 }

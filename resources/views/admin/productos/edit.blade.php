@@ -4,8 +4,8 @@
 @section('title', 'Editar ' . $producto->nombre)
 
 @section('content')
-    <section class="seccion">
-        <p><a href="{{ route('admin.productos.index') }}">&larr; Volver a productos</a></p>
+    <section class="seccion producto-form">
+        <a href="{{ route('admin.productos.index') }}" class="enlace-volver">&larr; Volver a productos</a>
         <h1>Editar producto</h1>
 
         <form action="{{ route('admin.productos.update', $producto) }}" method="POST" enctype="multipart/form-data" class="formulario" novalidate>

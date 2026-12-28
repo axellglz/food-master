@@ -19,6 +19,13 @@
                 <a href="{{ route('admin.dashboard') }}" @class(['activo' => request()->routeIs('admin.dashboard')])>Inicio</a>
                 <a href="{{ route('admin.productos.index') }}" @class(['activo' => request()->routeIs('admin.productos.*')])>Productos</a>
                 <a href="{{ route('admin.categorias.index') }}" @class(['activo' => request()->routeIs('admin.categorias.*')])>Categorías</a>
+                <a href="{{ route('admin.reservas.index') }}" @class(['activo' => request()->routeIs('admin.reservas.*')])>
+                    Reservas
+                    {{-- Reservas pendientes de hoy en adelante --}}
+                    @if ($reservasPendientes > 0)
+                        <span class="insignia">{{ $reservasPendientes }}</span>
+                    @endif
+                </a>
                 <a href="{{ route('admin.mensajes.index') }}" @class(['activo' => request()->routeIs('admin.mensajes.*')])>
                     Mensajes
                     {{-- $mensajesSinLeer lo comparte un View Composer en AppServiceProvider --}}
@@ -51,5 +58,23 @@
 
         @yield('content')
     </main>
+
+    @auth
+        {{-- Modal de confirmación único: lo abre app.js con cualquier <form data-confirm="mensaje"> --}}
+        <dialog class="modal-confirmar" id="modal-confirmar" role="alertdialog" data-lenis-prevent
+                aria-labelledby="modal-confirmar-titulo" aria-describedby="modal-confirmar-mensaje">
+            <div class="modal-tarjeta">
+                <span class="modal-icono" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5M12 17.3v.1"/></svg>
+                </span>
+                <h2 id="modal-confirmar-titulo">Confirma la acción</h2>
+                <p id="modal-confirmar-mensaje"></p>
+                <div class="modal-botones">
+                    <button type="button" class="boton modal-volver">Volver</button>
+                    <button type="button" class="boton modal-aceptar">Sí, confirmar</button>
+                </div>
+            </div>
+        </dialog>
+    @endauth
 </body>
 </html>

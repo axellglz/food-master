@@ -11,7 +11,7 @@
     {{-- Vista previa del slug: el valor real lo genera el modelo al guardar.
          El script de abajo solo la actualiza mientras escribes --}}
     <span class="ayuda">
-        Slug (automático): <code id="slug-preview">{{ $categoria?->slug ?? '—' }}</code>
+        Slug (automático): <code id="slug-preview" class="slug-etiqueta">{{ $categoria?->slug ?? '—' }}</code>
     </span>
 </div>
 

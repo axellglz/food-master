@@ -4,7 +4,7 @@
 @section('title', 'Productos')
 
 @section('content')
-    <section class="seccion">
+    <section class="seccion productos-admin">
         <div class="encabezado">
             <h1>Productos</h1>
             <a href="{{ route('admin.productos.create') }}" class="boton boton-solido">+ Nuevo producto</a>
@@ -33,7 +33,7 @@
                                     @if ($producto->imagen_url)
                                         <img src="{{ $producto->imagen_url }}" alt="{{ $producto->nombre }}" class="miniatura">
                                     @else
-                                        <span class="miniatura miniatura-vacia">Sin foto</span>
+                                        <span class="miniatura miniatura-inicial" role="img" aria-label="Sin foto">{{ mb_strtoupper(mb_substr(trim($producto->nombre), 0, 1)) }}</span>
                                     @endif
                                 </td>
                                 <td>{{ $producto->nombre }}</td>
@@ -51,14 +51,14 @@
                                 </td>
                                 <td>
                                     <div class="acciones-tabla">
-                                        <a href="{{ route('admin.productos.edit', $producto) }}" class="boton boton-chico">Editar</a>
+                                        <a href="{{ route('admin.productos.edit', $producto) }}" class="boton boton-chico boton-editar">Editar</a>
 
                                         {{-- Eliminar es un formulario con @method('DELETE'), nunca un enlace --}}
                                         <form action="{{ route('admin.productos.destroy', $producto) }}" method="POST"
-                                              onsubmit="return confirm('¿Eliminar «{{ addslashes($producto->nombre) }}»? No se puede deshacer.')">
+                                              data-confirm="¿Eliminar «{{ $producto->nombre }}»? No se puede deshacer.">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="boton boton-chico boton-peligro">Eliminar</button>
+                                            <button type="submit" class="boton boton-chico boton-eliminar">Eliminar</button>
                                         </form>
                                     </div>
                                 </td>

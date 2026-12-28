@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Mensaje;
 use Illuminate\Http\Request;
+use App\Mail\NuevoMensajeContacto;
+use Illuminate\Support\Facades\Mail;
 
 # Controlador del formulario de contacto
 class ContactoController extends Controller
@@ -24,7 +26,9 @@ class ContactoController extends Controller
             'mensaje'  => 'required|string|min:10|max:2000',
         ]);
 
-        Mensaje::create($datos);
+        $mensaje = Mensaje::create($datos);
+
+        Mail::to(config('services.contacto.email'))->send(new NuevoMensajeContacto($mensaje));
 
         return redirect()->route('contacto')
             ->with('exito', '¡Gracias! Te responderemos pronto.');

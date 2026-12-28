@@ -10,6 +10,22 @@ use Illuminate\Foundation\Http\FormRequest;
 # el método store() del controlador ni siquiera se ejecuta.
 class StoreProductoRequest extends FormRequest
 {
+    # Antes de validar: el campo llega como texto "Piña, jamón,  mozzarella" y se convierte
+    # en la lista ["Piña", "jamón", "mozzarella"] (sin espacios sobrantes, vacíos ni repetidos)
+    protected function prepareForValidation(): void
+    {
+        if (is_string($this->ingredientes)) {
+            $lista = collect(explode(',', $this->ingredientes))
+                ->map(fn ($i) => trim($i))
+                ->filter()
+                ->unique(fn ($i) => mb_strtolower($i))
+                ->values()
+                ->all();
+
+            $this->merge(['ingredientes' => $lista]);
+        }
+    }
+
     # Las rutas ya están protegidas con el middleware 'auth', así que cualquier usuario con sesión puede crear productos
     public function authorize(): bool
     {
@@ -26,6 +42,9 @@ class StoreProductoRequest extends FormRequest
             'categoria_id' => ['required', 'integer', 'exists:categorias,id'],
             'nombre'       => ['required', 'string', 'max:255'],
             'descripcion'  => ['nullable', 'string', 'max:1000'],
+            # Lista de ingredientes: hasta 20, cada uno de máximo 50 caracteres
+            'ingredientes'   => ['nullable', 'array', 'max:20'],
+            'ingredientes.*' => ['string', 'max:50'],
             # La columna es decimal(8,2): como máximo 999,999.99 y 2 decimales
             'precio'       => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:999999.99'],
             # Imagen opcional: solo formatos de foto y máximo 2 MB (max se mide en KB)
@@ -43,6 +62,7 @@ class StoreProductoRequest extends FormRequest
             'categoria_id' => 'categoría',
             'nombre'       => 'nombre',
             'descripcion'  => 'descripción',
+            'ingredientes' => 'ingredientes',
             'precio'       => 'precio',
             'imagen'       => 'imagen',
         ];
@@ -58,6 +78,8 @@ class StoreProductoRequest extends FormRequest
             'categoria_id.exists' => 'La categoría seleccionada no existe.',
             'nombre.max'      => 'El nombre no puede tener más de :max caracteres.',
             'descripcion.max' => 'La descripción no puede tener más de :max caracteres.',
+            'ingredientes.max'   => 'Máximo :max ingredientes.',
+            'ingredientes.*.max' => 'Cada ingrediente puede tener como máximo :max caracteres.',
             'numeric'         => 'El :attribute debe ser un número.',
             'precio.decimal'  => 'El precio puede tener como máximo 2 decimales.',
             'precio.min'      => 'El precio no puede ser negativo.',

@@ -26,8 +26,8 @@ class MenuSeeder extends Seeder
 
 # ------------- Productos de la categoría Hamburguesas ---------------------------------- #
         $Hamburguesa->productos()->createMany([
-            ['nombre' => 'Hawuaiana', 'descripcion' => 'Piña, Carne Ribay, tocino, champiñones, BQQ, Mayonesa', 'precio' => 40],
-            ['nombre' => 'Mexicana', 'descripcion' => 'Carne ranchera molida, jalapeño, mayonesa, catshup, tocino', 'precio' => 55],
+            ['nombre' => 'Hawuaiana', 'descripcion' => 'Piña, Carne Ribay, tocino, champiñones, BQQ, Mayonesa', 'ingredientes' => ['Carne de res', 'Piña', 'Tocino', 'Champiñones', 'Salsa BBQ', 'Mayonesa'], 'precio' => 40],
+            ['nombre' => 'Mexicana', 'descripcion' => 'Carne ranchera molida, jalapeño, mayonesa, catshup, tocino', 'ingredientes' => ['Carne molida', 'Jalapeño', 'Tocino', 'Mayonesa', 'Cátsup'], 'precio' => 55],
         ]);
 # -------------------------------------------------------------------------------------------- #
 
@@ -40,8 +40,8 @@ class MenuSeeder extends Seeder
 
 # ------------- Productos de la categoría Pizzas -------------------------------------- #
         $pizzas->productos()->createMany([
-            ['nombre' => 'Pepperoni', 'descripcion' => 'Mozzarella, pepperoni, albahaca', 'precio' => 120],
-            ['nombre' => 'Hawaiana', 'descripcion' => 'Piña, jamón, mozzarella', 'precio' => 110],
+            ['nombre' => 'Pepperoni', 'descripcion' => 'Mozzarella, pepperoni, albahaca', 'ingredientes' => ['Mozzarella', 'Pepperoni', 'Salsa de tomate', 'Albahaca'], 'precio' => 120],
+            ['nombre' => 'Hawaiana', 'descripcion' => 'Piña, jamón, mozzarella', 'ingredientes' => ['Mozzarella', 'Jamón', 'Piña', 'Salsa de tomate'], 'precio' => 110],
         ]);
 
 # ---------------------------------------------------------------------------------------------------------#
@@ -55,8 +55,8 @@ class MenuSeeder extends Seeder
 
 # ---------- Productos de la categoría Pastas --------------------------------------------- #
         $pastas->productos()->createMany([
-            ['nombre' => 'Spaghetti Bolognese', 'descripcion' => 'Espagueti con salsa de carne', 'precio' => 80],
-            ['nombre' => 'Fettuccine Alfredo', 'descripcion' => 'Fettuccine con salsa Alfredo', 'precio' => 90],
+            ['nombre' => 'Spaghetti Bolognese', 'descripcion' => 'Espagueti con salsa de carne', 'ingredientes' => ['Espagueti', 'Carne molida', 'Salsa de tomate', 'Parmesano'], 'precio' => 80],
+            ['nombre' => 'Fettuccine Alfredo', 'descripcion' => 'Fettuccine con salsa Alfredo', 'ingredientes' => ['Fettuccine', 'Crema', 'Mantequilla', 'Parmesano'], 'precio' => 90],
         ]);
 # -----------------------------------------------------------------------------------------------------------------------------------#
 
@@ -69,8 +69,8 @@ class MenuSeeder extends Seeder
 
 # ----------- Productos de la categoría Ensaladas --------------------------------------------- #
         $Ensaladas->productos()->createMany([
-            ['nombre' => 'Ensalada de frutas', 'descripcion' => 'Mezcla de frutas frescas con yogur', 'precio' => 40, 'destacado' => true], # Se añade destacado para este producto
-            ['nombre' => 'Tostadas con aguacate', 'descripcion' => 'Tostadas de pan integral con aguacate y tomate', 'precio' => 50, 'destacado' => true],
+            ['nombre' => 'Ensalada de frutas', 'descripcion' => 'Mezcla de frutas frescas con yogur', 'ingredientes' => ['Fresa', 'Plátano', 'Melón', 'Yogur', 'Granola'], 'precio' => 40, 'destacado' => true], # Se añade destacado para este producto
+            ['nombre' => 'Tostadas con aguacate', 'descripcion' => 'Tostadas de pan integral con aguacate y tomate', 'ingredientes' => ['Pan integral', 'Aguacate', 'Tomate', 'Aceite de oliva'], 'precio' => 50, 'destacado' => true],
         ]);
 # -----------------------------------------------------------------------------------------------------------------------------------#
 
@@ -82,8 +82,8 @@ class MenuSeeder extends Seeder
         ]);
 # -------- Productos de la categoría Cortes de carne --------------------------------------------- #
         $cortes->productos()->createMany([
-            ['nombre' => 'Ribeye', 'descripcion' => 'Corte de carne de res jugoso y tierno', 'precio' => 150, 'destacado' => true], # Se añade destacado para este producto
-            ['nombre' => 'T-Bone', 'descripcion' => 'Corte de carne con hueso en forma de T', 'precio' => 180, 'destacado' => true],
+            ['nombre' => 'Ribeye', 'descripcion' => 'Corte de carne de res jugoso y tierno', 'ingredientes' => ['Ribeye de res', 'Sal de grano', 'Pimienta', 'Mantequilla de hierbas'], 'precio' => 150, 'destacado' => true], # Se añade destacado para este producto
+            ['nombre' => 'T-Bone', 'descripcion' => 'Corte de carne con hueso en forma de T', 'ingredientes' => ['T-Bone de res', 'Sal de grano', 'Pimienta', 'Ajo'], 'precio' => 180, 'destacado' => true],
         ]);
 
 # ---------- Categoría Mariscos -------------------------------------------------------------------------------------------------------- #
@@ -94,8 +94,8 @@ class MenuSeeder extends Seeder
         ]);
 # -------- Productos de la categoría Mariscos --------------------------------------------- #
         $mariscos->productos()->createMany([
-            ['nombre' => 'Camarones al ajillo', 'descripcion' => 'Camarones salteados con ajo y mantequilla', 'precio' => 120, 'destacado' => true], # Se añade destacado para este producto
-            ['nombre' => 'Pulpo a la gallega', 'descripcion' => 'Pulpo cocido con pimentón y aceite de oliva', 'precio' => 140, 'destacado' => true],
+            ['nombre' => 'Camarones al ajillo', 'descripcion' => 'Camarones salteados con ajo y mantequilla', 'ingredientes' => ['Camarón', 'Ajo', 'Mantequilla', 'Chile de árbol', 'Perejil'], 'precio' => 120, 'destacado' => true], # Se añade destacado para este producto
+            ['nombre' => 'Pulpo a la gallega', 'descripcion' => 'Pulpo cocido con pimentón y aceite de oliva', 'ingredientes' => ['Pulpo', 'Papa', 'Pimentón', 'Aceite de oliva'], 'precio' => 140, 'destacado' => true],
         ]);
 
 # ---------- Categoría Bebidas -------------------------------------------------------------------------------------------------------- #
@@ -106,8 +106,8 @@ class MenuSeeder extends Seeder
         ]);
 # -------- Productos de la categoría Bebidas --------------------------------------------- #
         $bebidas->productos()->createMany([
-            ['nombre' => 'Refresco de naranja', 'descripcion' => 'Refresco natural de naranja', 'precio' => 25, 'destacado' => true],
-            ['nombre' => 'Té helado', 'descripcion' => 'Té frío con limón', 'precio' => 30, 'destacado' => true],
+            ['nombre' => 'Refresco de naranja', 'descripcion' => 'Refresco natural de naranja', 'ingredientes' => ['Naranja natural', 'Agua mineral'], 'precio' => 25, 'destacado' => true],
+            ['nombre' => 'Té helado', 'descripcion' => 'Té frío con limón', 'ingredientes' => ['Té negro', 'Limón', 'Hielo'], 'precio' => 30, 'destacado' => true],
         ]);
 
 # ---------- Categoría Postres -------------------------------------------------------------------------------------------------------- #
@@ -118,7 +118,7 @@ class MenuSeeder extends Seeder
         ]);
 # -------- Productos de la categoría Postres --------------------------------------------- #
         $postres->productos()->createMany([
-            ['nombre' => 'Pastel de chocolate', 'descripcion' => 'Delicioso pastel de chocolate con glaseado', 'precio' => 45, 'destacado' => true],
+            ['nombre' => 'Pastel de chocolate', 'descripcion' => 'Delicioso pastel de chocolate con glaseado', 'ingredientes' => ['Chocolate', 'Harina', 'Huevo', 'Mantequilla', 'Glaseado de cacao'], 'precio' => 45, 'destacado' => true],
         ]);
     }
 }

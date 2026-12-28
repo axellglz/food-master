@@ -43,6 +43,8 @@ class ProductoController extends Controller
     {
         # safe() devuelve SOLO los campos validados; la imagen se maneja aparte
         $datos = $request->safe()->except(['imagen']);
+        # Si no se escribió ningún ingrediente, se guarda null en lugar de una lista vacía
+        $datos['ingredientes'] = $request->validated('ingredientes') ?: null;
 
         # Un checkbox sin marcar no se envía: boolean() lo convierte en false en vez de dejarlo vacío
         $datos['disponible'] = $request->boolean('disponible');
@@ -86,6 +88,7 @@ class ProductoController extends Controller
     public function update(UpdateProductoRequest $request, Producto $producto)
     {
         $datos = $request->safe()->except(['imagen', 'quitar_imagen']);
+        $datos['ingredientes'] = $request->validated('ingredientes') ?: null;
         $datos['disponible'] = $request->boolean('disponible');
         $datos['destacado']  = $request->boolean('destacado');
 

@@ -4,15 +4,17 @@
 @section('title', 'Editar ' . $categoria->nombre)
 
 @section('content')
-    <p><a href="{{ route('admin.categorias.index') }}">&larr; Volver a categorías</a></p>
-    <h1>Editar categoría</h1>
+    <div class="producto-form categoria-form">
+        <a href="{{ route('admin.categorias.index') }}" class="enlace-volver">&larr; Volver a categorías</a>
+        <h1>Editar categoría</h1>
 
-    <form action="{{ route('admin.categorias.update', $categoria) }}" method="POST" class="formulario" novalidate>
-        @csrf
-        @method('PUT')
+        <form action="{{ route('admin.categorias.update', $categoria) }}" method="POST" class="formulario" novalidate>
+            @csrf
+            @method('PUT')
 
-        @include('admin.categorias._form')
+            @include('admin.categorias._form')
 
-        <button type="submit" class="boton boton-solido">Guardar cambios</button>
-    </form>
+            <button type="submit" class="boton boton-solido">Guardar cambios</button>
+        </form>
+    </div>
 @endsection

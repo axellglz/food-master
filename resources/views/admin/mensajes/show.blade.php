@@ -31,7 +31,7 @@
 
             {{-- Los formularios HTML solo saben GET y POST; @method('DELETE') le dice a Laravel que lo trate como DELETE --}}
             <form action="{{ route('admin.mensajes.destroy', $mensaje) }}" method="POST"
-                  onsubmit="return confirm('¿Eliminar este mensaje? No se puede deshacer.')">
+                  data-confirm="¿Eliminar este mensaje? No se puede deshacer.">
                 @csrf
                 @method('DELETE')
                 <button type="submit" class="boton boton-peligro">Eliminar</button>

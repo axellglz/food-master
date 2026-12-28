@@ -4,8 +4,8 @@
 @section('title', 'Nuevo producto')
 
 @section('content')
-    <section class="seccion">
-        <p><a href="{{ route('admin.productos.index') }}">&larr; Volver a productos</a></p>
+    <section class="seccion producto-form">
+        <a href="{{ route('admin.productos.index') }}" class="enlace-volver">&larr; Volver a productos</a>
         <h1>Nuevo producto</h1>
 
         {{-- enctype="multipart/form-data" es OBLIGATORIO para poder subir archivos; sin él, la imagen no llega --}}

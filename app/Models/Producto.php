@@ -10,7 +10,17 @@ class Producto extends Model
     # En $Fillable se definen los campos que se pueden asignar masivamente (mass assignment) 
     # al crear o actualizar un registro de la tabla productos. 
     # Esto ayuda a proteger contra la asignación masiva no deseada de campos que no deberían ser modificados directamente por el usuario.
-    protected $fillable = ['categoria_id', 'nombre', 'descripcion', 'precio', 'imagen', 'disponible', 'destacado'];
+    protected $fillable = ['categoria_id', 'nombre', 'descripcion', 'ingredientes', 'precio', 'imagen', 'disponible', 'destacado'];
+
+    # 'array' convierte el JSON de la base en un arreglo de PHP al leer, y al revés al guardar
+    protected function casts(): array
+    {
+        return [
+            'ingredientes' => 'array',
+            'disponible'   => 'boolean',
+            'destacado'    => 'boolean',
+        ];
+    }
 
     # Accesor: $producto->imagen_url devuelve la URL pública de la foto, o null si no tiene.
     # Así las vistas no repiten asset('storage/' . ...) en todos lados.

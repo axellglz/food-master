@@ -9,7 +9,10 @@
         <h1>Restaurante Food Master</h1>
         <p>El mejor restaurante de la ciudad</p>
         {{-- Botón que lleva a la ruta 'menu' --}}
-        <a href="{{ route('menu') }}" class="boton">Ver menú</a>
+        <div class="hero-botones">
+            <a href="{{ route('menu') }}" class="boton">Ver menú</a>
+            <a href="{{ route('reservas.create') }}" class="boton boton-contorno">Reservar mesa</a>
+        </div>
     </section>
 @endsection
 
@@ -18,25 +21,43 @@
     <section class="seccion">
         <h2>Destacados</h2>
 
-        {{-- El contenedor .tarjetas usa CSS grid para acomodar las tarjetas automáticamente --}}
-        <div class="tarjetas">
-            {{-- El foreach recorre los productos destacados que envía el HomeController --}}
-            @foreach($productosDestacados as $producto)
-                <article class="tarjeta">
-                    {{-- Foto del producto; si no tiene, un recuadro café con la inicial --}}
-                    @if ($producto->imagen_url)
-                        <img src="{{ $producto->imagen_url }}" alt="{{ $producto->nombre }}" class="tarjeta-imagen" loading="lazy">
-                    @else
-                        <div class="tarjeta-imagen tarjeta-imagen-vacia" aria-hidden="true">{{ mb_substr($producto->nombre, 0, 1) }}</div>
-                    @endif
+        {{-- Carrusel con autoplay: cada indicador se llena (estilo historias) antes de pasar al siguiente --}}
+        <div class="carrusel" role="region" aria-roledescription="carrusel" aria-label="Platillos destacados">
+            <div class="carrusel-pista" aria-live="polite">
+                {{-- El foreach recorre los productos destacados que envía el HomeController --}}
+                @foreach($productosDestacados as $producto)
+                    <article class="carrusel-slide" aria-roledescription="diapositiva"
+                             aria-label="{{ $loop->iteration }} de {{ $loop->count }}" @unless($loop->first) aria-hidden="true" @endunless>
+                        {{-- Foto del producto; si no tiene, un recuadro café con la inicial --}}
+                        <div class="carrusel-media">
+                            @if ($producto->imagen_url)
+                                <img src="{{ $producto->imagen_url }}" alt="{{ $producto->nombre }}" class="carrusel-imagen" loading="lazy">
+                            @else
+                                <div class="carrusel-imagen carrusel-imagen-vacia" aria-hidden="true">{{ mb_substr($producto->nombre, 0, 1) }}</div>
+                            @endif
+                        </div>
 
-                    {{-- Se accede a la categoría del producto mediante la relación belongsTo --}}
-                    <span class="tarjeta-categoria">{{ $producto->categoria->nombre }}</span>
-                    <h3>{{ $producto->nombre }}</h3>
-                    <p>{{ $producto->descripcion }}</p>
-                    <span class="precio">${{ number_format($producto->precio, 2) }}</span>
-                </article>
-            @endforeach
+                        <div class="carrusel-cuerpo">
+                            {{-- Se accede a la categoría del producto mediante la relación belongsTo --}}
+                            <span class="carrusel-categoria">{{ $producto->categoria->nombre }}</span>
+                            <h3>{{ $producto->nombre }}</h3>
+                            <p>{{ $producto->descripcion }}</p>
+                            <span class="carrusel-precio">${{ number_format($producto->precio, 2) }}</span>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+
+            @if ($productosDestacados->count() > 1)
+                <div class="carrusel-indicadores">
+                    @foreach($productosDestacados as $producto)
+                        <button type="button" class="carrusel-indicador" aria-label="Ver {{ $producto->nombre }}"
+                                @if($loop->first) aria-current="true" @endif>
+                            <span class="carrusel-relleno"></span>
+                        </button>
+                    @endforeach
+                </div>
+            @endif
         </div>
     </section>
 
