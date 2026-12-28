@@ -657,24 +657,6 @@ main:not(.admin-main) > .seccion > .formulario {
     opacity: 0.4;
 }
 
-/* Detalle del mensaje */
-.detalle dt {
-    font-weight: 600;
-    color: var(--cafe-oscuro);
-    margin-top: 1rem;
-}
-
-.detalle dd {
-    margin: 0.25rem 0 0;
-}
-
-.detalle-mensaje {
-    white-space: pre-line;
-    background: #fff;
-    padding: 1rem;
-    border-radius: 8px;
-}
-
 .acciones {
     display: flex;
     gap: 0.75rem;
@@ -1858,7 +1840,7 @@ main:has(.reserva-tarjeta) {
     margin-inline: auto;
 }
 
-:is(.producto-form, .reserva-detalle) .enlace-volver {
+:is(.producto-form, .reserva-detalle, .mensaje-detalle) .enlace-volver {
     display: inline-block;
     margin-left: -0.75rem;
     padding: 0.4rem 0.75rem;
@@ -1869,12 +1851,12 @@ main:has(.reserva-tarjeta) {
     transition: background 0.2s ease, color 0.2s ease;
 }
 
-:is(.producto-form, .reserva-detalle) .enlace-volver:hover {
+:is(.producto-form, .reserva-detalle, .mensaje-detalle) .enlace-volver:hover {
     background: rgba(107, 76, 53, 0.1);
     color: var(--cafe-oscuro);
 }
 
-:is(.producto-form, .reserva-detalle) .enlace-volver:focus-visible {
+:is(.producto-form, .reserva-detalle, .mensaje-detalle) .enlace-volver:focus-visible {
     outline: 2px solid var(--cafe);
 }
 
@@ -2279,6 +2261,155 @@ main:has(.reserva-tarjeta) {
 
     .reserva-datos {
         grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ===== Detalle de un mensaje de contacto ===== */
+.mensaje-detalle {
+    max-width: 720px;
+    margin-inline: auto;
+}
+
+.mensaje-ficha {
+    margin-top: 0.75rem;
+    padding: 2rem;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: var(--sombra-suave);
+}
+
+.mensaje-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.mensaje-avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--degradado-calido);
+    color: var(--cafe-oscuro);
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.mensaje-remitente {
+    min-width: 0;
+}
+
+.mensaje-remitente h1 {
+    margin: 0;
+    color: var(--cafe-oscuro);
+    font-size: 1.5rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+.mensaje-remitente p {
+    margin: 0.25rem 0 0;
+    color: #7d6552;
+    font-size: 0.9rem;
+}
+
+.mensaje-contacto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.25rem;
+}
+
+.mensaje-contacto a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    background: var(--crema);
+    color: var(--cafe);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mensaje-contacto a:hover {
+    background: #e9dcc9;
+    color: var(--cafe-oscuro);
+}
+
+.mensaje-contacto a:focus-visible {
+    outline: 2px solid var(--cafe);
+    outline-offset: 2px;
+}
+
+.mensaje-contacto svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.mensaje-cuerpo {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: #faf7f2;
+    border: 1px solid #efe6d8;
+    border-radius: 16px;
+}
+
+.mensaje-cuerpo h2 {
+    margin: 0 0 0.6rem;
+    color: #7d6552;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.mensaje-texto {
+    margin: 0;
+    color: #3d2b1f;
+    font-size: 1.08rem;
+    line-height: 1.7;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.mensaje-detalle .acciones form {
+    margin: 0;
+}
+
+.mensaje-detalle .acciones .boton {
+    padding: 0.65rem 1.5rem;
+    border: none;
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+/* Eliminar va en rojo suave para que Responder sea la acción principal */
+.mensaje-detalle .mensaje-eliminar {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.mensaje-detalle .mensaje-eliminar:hover {
+    background: #fecaca;
+    color: #991b1b;
+}
+
+@media (max-width: 560px) {
+    .mensaje-ficha,
+    .mensaje-cuerpo {
+        padding: 1.25rem;
     }
 }
 
