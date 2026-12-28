@@ -60,7 +60,7 @@ Laravel 12 · PHP 8.2 · PostgreSQL · Docker · Blade · CSS · Vite · Mailpit
 6. `php artisan migrate --seed` y `php artisan storage:link`
 7. `npm run dev` y, en otra terminal, `php artisan serve`
 
-Sitio: http://127.0.0.1:8000 · Panel: /login · Correos de prueba: http://localhost:8025
+Sitio: http://127.0.0.1:8000 · Panel: /admin/login · Correos de prueba: http://localhost:8025
 
 **Usuario de prueba:** admin@foodmaster.test / admin123
 
