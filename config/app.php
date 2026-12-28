@@ -54,6 +54,9 @@ return [
 
     'url' => env('APP_URL', 'http://localhost'),
 
+    # Forzar HTTPS: activado solo en producción, salvo que se indique FORCE_HTTPS en el .env
+    'force_https' => (bool) env('FORCE_HTTPS', env('APP_ENV', 'production') === 'production'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Timezone

@@ -7,6 +7,7 @@ use App\Models\Mensaje;
 use App\Models\Reserva;
 use App\Services\AgendaReservas;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -25,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        # En producción todos los enlaces, formularios y assets se generan con https://
+        URL::forceHttps(config('app.force_https'));
+
         # La paginación por defecto usa clases de Tailwind (que no tenemos);
         # 'pagination::default' genera HTML simple que estilizamos en app.css
         Paginator::defaultView('pagination::default');
