@@ -7,6 +7,8 @@ Recibiste una reserva desde el sitio.
 
 **Nombre:** {{ $reserva->nombre }}
 
+**Email:** {{ $reserva->email }}
+
 **Teléfono:** {{ $reserva->telefono }}
 
 **Fecha:** {{ $reserva->fecha->format('d/m/Y') }}
@@ -14,6 +16,10 @@ Recibiste una reserva desde el sitio.
 **Hora:** {{ $reserva->hora }}
 
 **Personas:** {{ $reserva->personas }}
+
+@if ($reserva->comentarios)
+**Comentarios:** {{ $reserva->comentarios }}
+@endif
 
 ---
 

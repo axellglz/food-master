@@ -63,6 +63,9 @@ class ReservaController extends Controller
             return back()->withInput()->withErrors(['hora' => 'Hay muchas reservas en este momento. Intenta de nuevo en unos segundos.']);
         }
 
+        # Avisa al dueño por correo
+        Mail::to(config('services.contacto.email'))->send(new NuevaReserva($reserva));
+
         $cuando = $reserva->fecha->translatedFormat('l j \d\e F') . ' a las ' . $reserva->hora;
 
         return redirect()
