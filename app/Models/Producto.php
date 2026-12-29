@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Producto extends Model
 {
@@ -26,7 +27,7 @@ class Producto extends Model
     # Así las vistas no repiten asset('storage/' . ...) en todos lados.
     protected function imagenUrl(): Attribute
     {
-        return Attribute::get(fn () => $this->imagen ? asset('storage/' . $this->imagen) : null);
+        return Attribute::get(fn () => $this->imagen ? Storage::disk('public')->url($this->imagen) : null);
     }
 
     public function categoria()
