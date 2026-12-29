@@ -1,5 +1,7 @@
 # 🍽️ Food Master
 
+**Demo en vivo:** https://food-master-production-xsrmo9.laravel.cloud
+
 Sitio web para restaurante con menú dinámico, reservas en línea y panel de administración. Proyecto de portafolio desarrollado por Axell Yael Gonzalez Cortez.
 
 ## Capturas
@@ -62,7 +64,7 @@ Laravel 12 · PHP 8.2 · PostgreSQL · Docker · Blade · CSS · Vite · Mailpit
 
 Sitio: http://127.0.0.1:8000 · Panel: /admin/login · Correos de prueba: http://localhost:8025
 
-**Usuario de prueba:** admin@foodmaster.test / admin123
+**Usuario de prueba (Solo instalación local):** admin@foodmaster.test / admin123
 
 ## Autor
 Axell Yael Gonzalez Cortez · axellyae@gmail.com · ¿Quieres un sitio así para tu negocio? Contáctame.
